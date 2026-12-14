@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anas Mohamed | QA Engineer for freelance projects</title>
+<meta name="description" content="Freelance QA engineer: manual testing, Playwright automation with TypeScript, and API testing with Postman.">
+<style>
+:root{
+  --bg:#f3f6f8; --panel:#ffffff; --ink:#14212b; --muted:#4d5f6d; --line:#d3dce3;
+  --accent:#0b6482; --accent-ink:#ffffff; --pass:#1b7f4b; --fail:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e161c; --panel:#15212a; --ink:#e7eef3; --muted:#9db0bd; 
+    --line:#293a46; --accent:#62bad8; --accent-ink:#0b1a22; --pass:#4cc088; --fail:#ff8a80;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;flex-wrap:wrap}
+header strong{font-size:17px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.01em;max-width:16em}
+h2{font-size:28px;margin-bottom:20px}
+.hero{padding:64px 0 40px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:36em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.avail{margin-top:18px;font-size:15px;color:var(--muted)}
+.avail b{color:var(--pass)}
+
+/* The one memorable element: a bug report in the format I deliver */
+.ticket{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--fail);border-radius:6px;padding:22px 24px;margin:8px 0 0}
+.ticket .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.ticket h3{margin:8px 0 14px;font-size:20px}
+.ticket dl{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:0}
+.ticket dt{color:var(--muted);font-size:14px}
+.ticket dd{margin:0}
+.ticket ol{margin:0;padding-left:20px}
+.sev{color:var(--fail);font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+section{padding:48px 0;border-top:1px solid var(--line)}
+.services{display:grid;gap:22px}
+.services div{display:grid;grid-template-columns:230px 1fr;gap:6px 24px}
+.services h3{margin:0;font-size:17px}
+.services p{margin:0;color:var(--muted)}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px}
+.work h3{margin:0 0 8px;font-size:21px}
+.work ul{padding-left:20px;margin:14px 0}
+.work li{margin:4px 0}
+.pass{display:inline-block;color:var(--pass);font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps b{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tools li{border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.contact a.big{font-size:22px;font-weight:600;word-break:break-all}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+.skillgroup{display:grid;grid-template-columns:200px 1fr;gap:8px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.skillgroup:first-of-type{border-top:0;padding-top:0}
+.skillgroup h3{margin:4px 0 0;font-size:16px}
+.skillgroup .tools{margin:0}
+.about p{max-width:42em;margin:0 0 14px}
+@media (max-width:640px){
+  .skillgroup{grid-template-columns:1fr}
+  .ticket dl{grid-template-columns:1fr}
+  .ticket dt{margin-top:6px}
+  .services div{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <strong>Anas Mohamed</strong>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>I find the bugs your users would have found.</h1>
+    <p class="lead">I’m a QA engineer for small teams and web projects. I test your website or app, report every problem clearly, and can automate the checks so they run again on every release.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:anasmohamed1016@gmail.com?subject=Testing%20project%20enquiry">Email me about your project</a>
+      <a class="btn ghost" href="#work">See my work</a>
+    </div>
+    <p class="avail"><b>Available</b> for freelance testing projects.</p>
+  </div>
+
+  <article class="ticket" aria-label="Example bug report">
+    <div class="top"><span>Example report</span><span class="sev">Severity: High</span></div>
+    <h3>Order total does not update after removing an item from the cart</h3>
+    <dl>
+      <dt>Steps</dt>
+      <dd><ol>
+        <li>Add two products to the cart.</li>
+        <li>Open the cart and remove one product.</li>
+        <li>Check the order total.</li>
+      </ol></dd>
+      <dt>Expected</dt><dd>The total shows the price of the remaining product only.</dd>
+      <dt>Actual</dt><dd>The total still includes the removed product.</dd>
+      <dt>Evidence</dt><dd>Screenshot, browser and device details attached.</dd>
+    </dl>
+    <p class="note">This is an invented example that shows the format of the reports you receive: reproducible steps, expected and actual result, severity and proof.</p>
+  </article>
+
+  <section id="services">
+    <h2>What I can do for you</h2>
+    <div class="services">
+      <div>
+        <h3>Manual and functional testing</h3>
+        <p>I write test cases from your requirements, then run functional, regression, smoke, sanity and exploratory tests on your website or web app. Every problem is reported with steps to reproduce, expected and actual result, severity, priority and screenshots, so your developers can fix it without asking me questions.</p>
+      </div>
+      <div>
+        <h3>Playwright test automation</h3>
+        <p>I build a test suite in TypeScript using Page Object Model and reusable fixtures. It logs in once and reuses the session, keeps test data in separate files, and uses web-first assertions that wait for the page instead of fixed delays. You get an HTML report and traces that show exactly where a test failed.</p>
+      </div>
+      <div>
+        <h3>Selenium automation with Java</h3>
+        <p>I can write or extend Selenium WebDriver scripts in Java if your project already uses it, covering locators, waits, dropdowns and reusable methods. I have also built Selenium-based automation for browser login, session handling and report extraction.</p>
+      </div>
+      <div>
+        <h3>API testing with Postman</h3>
+        <p>I test REST APIs in Postman: status codes, response data, authentication and error cases. At Datapret I tested APIs this way and found bugs in both the code and the UI.</p>
+      </div>
+      <div>
+        <h3>Database checks with SQL</h3>
+        <p>I use SQL queries to confirm that data shown in the app matches what is stored, and that actions such as creating or removing records change the data correctly.</p>
+      </div>
+      <div>
+        <h3>CI setup with GitHub Actions</h3>
+        <p>I set up a GitHub Actions pipeline so your automated tests run on every push and pull request, with the HTML report saved for you to download.</p>
+      </div>
+      <div>
+        <h3>Test documentation</h3>
+        <p>Test plans, test case sheets and execution summaries in Google Sheets, and written process notes in Confluence, so your team can see what was tested and what was found.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="work">
+      <h3>SauceDemo test automation framework</h3>
+      <p>A complete testing project for an e-commerce site: I wrote the test plan and 50 test cases, then automated every one with Playwright and TypeScript.</p>
+      <ul>
+        <li>Covers login, products, sorting, product details, cart, checkout and order confirmation.</li>
+        <li>Page Object Model and custom fixtures, so new tests are quick to add.</li>
+        <li>Logs in once and reuses the session, with test data kept in separate files.</li>
+        <li>GitHub Actions runs the whole suite on every push and saves the HTML report.</li>
+      </ul>
+      <p><span class="pass">All 50 test cases passing.</span> The code and README are public.</p>
+      <a class="btn primary" href="https://github.com/Anasmohamedamd/saucedemo-playwright-automation">View the code on GitHub</a>
+    </div>
+  </section>
+
+  <section id="process">
+    <h2>How a project works</h2>
+    <ol class="steps">
+      <li><div><b>You describe what to test</b>The site or app, the features that matter most, and your deadline.</div></li>
+      <li><div><b>I agree the scope with you</b>What I will cover, what I will deliver, and the price, before I start.</div></li>
+      <li><div><b>I test and report</b>Each problem is written up with steps, expected and actual result, severity and screenshots.</div></li>
+      <li><div><b>I retest the fixes</b>Once your team has fixed things, I check them again and confirm what is closed.</div></li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+      <div class="skillgroup"><h3>Manual testing</h3><ul class="tools"><li>Functional testing</li><li>Regression testing</li><li>Exploratory testing</li><li>Smoke testing</li><li>Sanity testing</li><li>Test case design</li><li>Bug reporting</li><li>Severity and priority</li></ul></div>
+      <div class="skillgroup"><h3>Automation testing</h3><ul class="tools"><li>Playwright</li><li>TypeScript</li><li>Page Object Model</li><li>Fixtures</li><li>Locators</li><li>Auto-waiting</li><li>Selenium WebDriver</li><li>Java</li><li>WebElement</li><li>Waits</li></ul></div>
+      <div class="skillgroup"><h3>API testing</h3><ul class="tools"><li>Postman</li><li>REST APIs</li></ul></div>
+      <div class="skillgroup"><h3>Database</h3><ul class="tools"><li>SQL</li><li>Data validation</li></ul></div>
+      <div class="skillgroup"><h3>CI/CD and tools</h3><ul class="tools"><li>GitHub Actions (CI)</li><li>Git</li><li>GitHub</li><li>Confluence</li></ul></div>
+      <div class="skillgroup"><h3>Methodologies</h3><ul class="tools"><li>SDLC</li><li>STLC</li><li>Agile</li></ul></div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p>I’m an entry-level QA engineer with a software development background. I studied Electronics and Communication Engineering (2019 to 2023), explored a few career paths after graduating, and then taught myself full stack development. Testing is where I decided to focus, because I like finding out how things break and helping a team fix them before users see the problem.</p>
+    <p>My first internship was at Infotact Solutions, where I built responsive, cross-browser interfaces with React.js and JavaScript, developed and used REST APIs, and debugged form validation and UI issues. At Datapret I tested APIs in Postman and found bugs in both the code and the UI. I also built Selenium-based automation for Flipkart Ads reports, wrote Python ETL pipelines, and documented the workflows in Confluence.</p>
+    <p>Having built software myself, I understand how bugs get introduced, which helps me test the right places and describe problems in a way developers can act on. I can also fix simple front-end issues in React when that saves your team time.</p>
+    <p>Recently I designed and automated a 50-test-case suite for an e-commerce site with Playwright and TypeScript, with a CI pipeline on GitHub Actions. I’m looking for freelance testing projects and for junior QA or automation tester roles.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let’s test your project</h2>
+    <p>Tell me what you need tested, and I’ll reply with a scope and a price.</p>
+    <a class="big" href="mailto:anasmohamed1016@gmail.com?subject=Testing%20project%20enquiry">anasmohamed1016@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/anasmohamed1016/">LinkedIn</a>
+      <a href="https://github.com/Anasmohamedamd/saucedemo-playwright-automation">GitHub project</a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Anas Mohamed, QA engineer.</div>
+</footer>
+</body>
+</html>
